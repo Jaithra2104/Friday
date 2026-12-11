@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/friday-hologram-hero.svg" alt="F.R.I.D.A.Y. 3.0 3D Holographic Arc Reactor" width="100%" />
+# ⚛️ F.R.I.D.A.Y. 3.0 — Holographic Windows AI Assistant
 
-<br/>
+> *"Welcome back, sir. All holographic subsystems nominal."*
 
 [![Python](https://img.shields.io/badge/Python-3.13-00e5ff?style=for-the-badge&logo=python&logoColor=white&labelColor=061224)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React_19-TypeScript-38bdf8?style=for-the-badge&logo=react&logoColor=white&labelColor=061224)](ui/frontend/package.json)
@@ -12,56 +12,71 @@
 [![Supabase](https://img.shields.io/badge/Memory-Supabase_Persistent-00ffa3?style=for-the-badge&logo=supabase&logoColor=white&labelColor=061224)](memory_manager.py)
 
 <p>
-  <a href="#-3d-holographic-hud--interface-modes"><b>3D Hologram HUD</b></a> •
+  <a href="#-live-3d-hologram-ui"><b>3D Hologram UI</b></a> •
   <a href="#-how-friday-works"><b>Architecture</b></a> •
   <a href="#-whatsapp-email--smart-voice-capabilities"><b>WhatsApp &amp; Email AI</b></a> •
   <a href="#-interactive-voice-command-explorer"><b>Voice Commands</b></a> •
   <a href="#-setup--launch"><b>Setup &amp; Launch</b></a>
 </p>
 
+<br/>
+
+![F.R.I.D.A.Y. Live 3D Hologram Quantum Arc Reactor](docs/assets/friday-hologram-live.gif)
+
 </div>
 
 ---
 
 > [!NOTE]
-> **F.R.I.D.A.Y. 3.0** transforms the classic Windows voice assistant into a **3D holographic desktop AI workstation** — combining a custom **Three.js + GLSL Arc Reactor HUD**, **Google Gemini 2.5 Flash** NLU, **Supabase cross-session memory**, **Windows UI Automation for WhatsApp**, **n8n + Gmail email intelligence**, and **link-free spoken summaries**.
+> **F.R.I.D.A.Y. 3.0** runs inside a frameless **PySide6 `QWebEngineView`** desktop shell powered by a **Three.js + GLSL 3D Quantum Arc Reactor**, **Google Gemini 2.5 Flash**, **Supabase cross-session memory**, **Windows UI Automation for WhatsApp**, **n8n + Gmail email intelligence**, and **link-free spoken summaries**.
 
 ---
 
-## ⚛️ 3D Holographic HUD & Interface Modes
+## ⚛️ Live 3D Hologram UI
 
-<div align="center">
-  <img src="docs/assets/friday-command-deck.svg" alt="F.R.I.D.A.Y. Command Deck and Compact Orb HUD Showcase" width="100%" />
-</div>
+### Command Deck Mode (Three-Column Tactical HUD)
 
-Built with **React 19 + TypeScript + Three.js (`WebGLRenderer`)** inside a frameless **PySide6 `QWebEngineView`** shell communicating exclusively over a trusted local **`QWebChannel`** bridge (`desktop_bridge.py`).
+![F.R.I.D.A.Y. Command Deck HUD](docs/assets/friday-command-deck.png)
+
+### Compact Orb Mode & Fullscreen Hologram Overlay
+
+<table>
+  <tr>
+    <td width="38%" align="center" valign="top">
+      <h4>Compact Floating Orb Mode</h4>
+      <img src="docs/assets/friday-compact-orb.png" alt="Compact Floating Orb Mode" width="100%" />
+      <p><sub>Minimal draggable tray-ready floating widget with 3D Arc Reactor core, audio spectrum, lock toggle, and instant Deck switch.</sub></p>
+    </td>
+    <td width="62%" align="center" valign="top">
+      <h4>Fullscreen Hologram Overlay &amp; Live Toasts</h4>
+      <img src="docs/assets/friday-fullscreen-overlay.png" alt="Fullscreen Hologram Overlay" width="100%" />
+      <p><sub>Expanded Markdown reader overlay for AI answers, generated Word docs, email briefings, and real-time notifications.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ### Inside the Three.js Mark II Quantum Arc Reactor ([`ReactorCanvas.tsx`](ui/frontend/src/components/reactor/ReactorCanvas.tsx))
 
 | Hologram Layer | Geometry & Shader Detail | Real-Time Reactivity |
 |---|---|---|
-| **Volumetric Plasma Core** | Custom GLSL vertex & fragment shaders ([`reactorShaders.ts`](ui/frontend/src/components/reactor/reactorShaders.ts)) | Shifts color, turbulence & energy per assistant state |
-| **Volumetric Halo** | Additive billboard shader behind the reactor sphere | Expands softly with live speech / microphone level |
-| **Wireframe Lattice Cage** | `IcosahedronGeometry` additive crystalline mesh | Counter-rotates dynamically around the plasma core |
-| **12 Stator Emitter Coils** | 12 radially positioned `BoxGeometry` emitter fins | Pulses opacity synchronized with active voice amplitude |
-| **3 Counter-Rotating Gimbal Rings** | 6 segmented precision arcs + 24 tick-marker torus + outer containment brackets | Orbit at independent 3D inclinations (interactive drag-to-orbit) |
-| **240 Orbiting Particles & Shockwave** | 3D particle cloud + expanding shockwave `RingGeometry` | Accelerates on wake/listening/thinking events |
-| **36-Bar Audio Spectrum** | Live FFT/amplitude spectrum (`AudioSpectrum.tsx`) | Synchronized with microphone input and TTS speech |
+| **Volumetric Plasma Core** | Custom GLSL shaders ([`reactorShaders.ts`](ui/frontend/src/components/reactor/reactorShaders.ts)) | Shifts color, turbulence & energy per state |
+| **Volumetric Halo** | Additive billboard shader behind core | Expands softly with live speech / mic gain |
+| **Wireframe Lattice Cage** | `IcosahedronGeometry` crystalline mesh | Counter-rotates dynamically around the plasma sphere |
+| **12 Stator Emitter Coils** | 12 radially positioned emitter fins | Pulses opacity synchronized with voice amplitude |
+| **3 Counter-Rotating Gimbal Rings** | 6 precision arcs, 24 tick markers, 4 containment arcs | Orbit at independent 3D inclinations (drag-to-orbit) |
+| **240 Orbiting Particles & Shockwave** | 3D particle cloud + expanding shockwave ring | Accelerates during listening, thinking, and speaking |
+| **36-Bar Audio Spectrum** | Live reactive spectrum ([`AudioSpectrum.tsx`](ui/frontend/src/components/hud/AudioSpectrum.tsx)) | Tracks microphone input and TTS playback |
 
-### Live Reactor States
-
-<div align="center">
+### Six Dynamic Reactor States
 
 | State | Primary Color | Triggered When |
 |---|---|---|
-| `LOCKED` | `#ff4d6d` Crimson | Waiting for offline `"hello friday"` Vosk passphrase / UI unlock |
+| `LOCKED` | `#ff4d6d` Crimson | Awaiting offline `"hello friday"` Vosk passphrase / UI unlock |
 | `STANDBY` | `#00e5ff` Arc Cyan | Authenticated and listening silently in background / tray |
 | `LISTENING` | `#00ffa3` Emerald | Active voice command capture & speaker verification |
 | `THINKING` | `#38bdf8` / `#facc15` Gold | Parsing intent, retrieving Supabase memory, or executing actions |
 | `SPEAKING` | `#00e5ff` / `#38bdf8` Sky | Delivering concise, link-free TTS spoken response |
 | `ALERT` | `#fb7185` / `#f59e0b` Amber | Incoming Phone Link call, email alert, or confirmation prompt |
-
-</div>
 
 ---
 
@@ -69,30 +84,29 @@ Built with **React 19 + TypeScript + Three.js (`WebGLRenderer`)** inside a frame
 
 ```mermaid
 flowchart LR
-    V["Voice / Text Input\n('Hello Friday')"] --> VA["Voice Auth & Speaker Verification\n(voice_auth.py + speaker_verifier.py)"]
-    VA --> CE["Command Engine & Fast-Path\n(command_engine.py)"]
-    CE -->|"Explicit Desktop / WhatsApp"| AD["Allowlisted Action Dispatcher\n(action_dispatcher.py)"]
-    CE -->|"Natural Language / Follow-Up"| GB["Gemini 2.5 Flash Brain\n(gemini_brain.py)"]
-    MM["Supabase Persistent Memory\n(memory_manager.py + conversation_manager.py)"] <--> GB
+    V[Voice or Text Input] --> VA[Vosk Auth and Speaker Verification]
+    VA --> CE[Command Engine Fast-Path]
+    CE -->|Direct Desktop or WhatsApp| AD[Allowlisted Action Dispatcher]
+    CE -->|Natural Language| GB[Gemini 2.5 Flash Brain]
+    MM[Supabase Persistent Memory] <--> GB
     GB --> AD
-
-    AD --> WA["WhatsApp Desktop UIA\nUnread Scan, Open & Reply\n(whatsapp_automation.py)"]
-    AD --> PC["Windows App & System Control\n(app_launcher.py, system_control.py, file_manager.py)"]
-    AD --> EM["Email Intelligence\nn8n Webhook + Read-Only IMAP\n(email_integration.py)"]
-
-    WA & EM & AD --> SUM["Link-Free Message Summarizer\n(message_summarizer.py)"]
-    SUM --> TTS["Natural Voice & Hologram Bridge\n(voice_engine.py + desktop_bridge.py)"]
-    TTS --> HUD["Three.js 3D Reactor HUD\n(Command Deck / Compact Orb)"]
+    AD --> WA[WhatsApp UIA Scan and Reply]
+    AD --> PC[Windows App and System Control]
+    AD --> EM[n8n Webhook and Gmail IMAP]
+    WA --> SUM[Link-Free Summarizer and TTS]
+    PC --> SUM
+    EM --> SUM
+    SUM --> HUD[Three.js 3D Reactor HUD]
 ```
 
 <details>
 <summary><b>🔍 Click to inspect the step-by-step execution pipeline</b></summary>
 
-1. **Always-On Background Tray & Wake Gate:** Running `python friday.pyw` (or `start_friday.bat`) minimizes cleanly to the Windows system tray, keeps the microphone listener active even when closed to tray, and verifies your speaker embedding alongside the offline **Vosk `"hello friday"`** passphrase.
-2. **Dual-Speed Understanding:** High-frequency desktop commands (`WhatsApp`, `Exit`, explicit controls) fast-path directly in `< 1 ms` via `command_engine.py`, while natural-language questions, pronoun follow-ups (`"close it"`, `"what project was I building?"`), and speech-error corrections (`"what sap"` → `WhatsApp`, `"crom"` → `Chrome`) route through `gemini_brain.py` hydrated with cross-session context.
-3. **Cross-Session Memory (`memory_manager.py` & `conversation_manager.py`):** Conversations and facts persist to Supabase so FRIDAY recalls previous discussions across restarts, keeping permanent user preferences isolated from temporary cleanup policies.
-4. **Safe Allowlisted Execution (`action_dispatcher.py`):** Gemini never runs shell commands directly. Every intent maps to validated Python handlers using argument arrays (`shell=False`), immediate execution for user-requested app/window closes (`Close Friday` / `Close this window`), and confirmation gates only for destructive PC power/file operations.
-5. **Link-Free Voice Output (`message_summarizer.py` + `voice_engine.py`):** URLs are automatically translated into spoken media labels (*"a YouTube Shorts"*, *"an Instagram Reel"*, *"a LinkedIn link"*) and long messages are condensed to key takeaways before reaching `pyttsx3`.
+1. **Always-On Background Tray & Wake Gate:** Running `python friday.pyw` (or [`start_friday.bat`](start_friday.bat)) minimizes cleanly to the Windows system tray, keeps the microphone listener active even when closed to tray, and verifies your speaker embedding alongside the offline **Vosk `"hello friday"`** passphrase.
+2. **Dual-Speed Understanding:** Clear desktop and WhatsApp commands fast-path in under 1 ms via [`command_engine.py`](command_engine.py), while natural-language questions, pronoun follow-ups (`"close it"`, `"what project was I building?"`), and speech-error corrections (`"what sap"` → `WhatsApp`, `"crom"` → `Chrome`) route through [`gemini_brain.py`](gemini_brain.py) with persistent context.
+3. **Cross-Session Memory ([`memory_manager.py`](memory_manager.py) & [`conversation_manager.py`](conversation_manager.py)):** Conversations and facts persist in Supabase so FRIDAY recalls earlier discussions across restarts while keeping approved user preferences isolated from temporary cleanup policies.
+4. **Safe Allowlisted Execution ([`action_dispatcher.py`](action_dispatcher.py)):** Gemini never executes shell commands directly. Every intent routes through validated Python handlers (`shell=False`), immediate execution for user-requested window/app closes (`Close Friday` / `Close this window`), and confirmation gates only for destructive PC power/file actions.
+5. **Link-Free Voice Output ([`message_summarizer.py`](message_summarizer.py) & [`voice_engine.py`](voice_engine.py)):** Raw URLs are translated into natural labels (*"a YouTube Shorts"*, *"an Instagram Reel"*, *"a LinkedIn link"*) and long messages are condensed to key takeaways before reaching `pyttsx3`.
 
 </details>
 
@@ -105,10 +119,10 @@ flowchart LR
     <td width="50%" valign="top">
       <h3>📱 WhatsApp Live UIA &amp; Reply Engine</h3>
       <ul>
-        <li><b>True Unread Detection (<code>whatsapp_automation.py</code>):</b> Inspects the live WhatsApp Desktop (<code>WhatsApp.Root.exe</code>) UI Automation tree, activates the <b>Unread</b> filter pill, and reads actual unread senders and counts (with OS toast fallback only when UIA is unavailable).</li>
-        <li><b>Real Click + Verified Open:</b> Performs native Windows clicks inside <code>#pane-side</code> and verifies the active chat header/compose box, falling back cleanly to the sidebar search box if needed.</li>
-        <li><b>Unread Queue Progression:</b> Say <code>"open"</code>, <code>"open next unread"</code>, or <code>"open message from Mom"</code> to step through unread conversations.</li>
-        <li><b>Spoken Reply Flow:</b> Say <code>"reply like I'll reach in 10 minutes"</code> (replies directly in the open chat) or <code>"reply to Rahul saying ok"</code>; if no body is given, FRIDAY prompts once and sends your next phrase.</li>
+        <li><b>True Unread Detection (<code>whatsapp_automation.py</code>):</b> Inspects the live WhatsApp Desktop (<code>WhatsApp.Root.exe</code>) UI Automation tree, clicks the <b>Unread</b> filter pill, and reads actual unread senders and counts (falling back to OS notifications only if UIA is unreachable).</li>
+        <li><b>Real Click + Verified Open:</b> Performs native Windows mouse clicks inside <code>#pane-side</code> and verifies the opened chat header/compose box, falling back to the sidebar search box if needed.</li>
+        <li><b>Unread Queue Navigation:</b> Say <code>"open"</code>, <code>"open next unread"</code>, or <code>"open message from Mom"</code> to step cleanly through unread chats.</li>
+        <li><b>Spoken Reply Flow:</b> Say <code>"reply like I'll reach in 10 minutes"</code> (replies directly inside the active chat) or <code>"reply to Rahul saying ok"</code>; if no body is spoken, FRIDAY prompts once and sends your next phrase.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -220,7 +234,7 @@ friday/
 │   ├── INTEGRATION_GUIDE.md      # Frontend <-> Backend QWebChannel contract
 │   └── frontend/                 # React 19 + TypeScript + Three.js 3D Arc Reactor HUD
 │
-├── docs/assets/                  # Animated 3D Hologram & HUD SVG showcase assets
+├── docs/assets/                  # Live 3D Hologram UI screenshots & animated GIF
 ├── tests/                        # Integration, intelligence & cross-session memory pytest suites
 ├── supabase_schema.sql           # Supabase tables, indexes, RLS policies & 72h cleanup SQL
 ├── .env.example                  # Safe environment variable template
