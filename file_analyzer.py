@@ -245,7 +245,12 @@ def analyze_with_gemini_vision(image_b64: str, mime_type: str,
             ]
         }]
     }
-    resp = requests.post(url, params={"key": api_key}, json=payload, timeout=30)
+    resp = requests.post(
+        url,
+        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+        json=payload,
+        timeout=30,
+    )
     resp.raise_for_status()
     parts = resp.json()["candidates"][0]["content"]["parts"]
     return " ".join(p.get("text", "") for p in parts).strip()

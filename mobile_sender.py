@@ -11,11 +11,14 @@ from email.mime.text import MIMEText
 from email import encoders
 
 
+_PREFS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chira_preferences.json")
+
+
 def _load_config():
     try:
-        with open("chira_preferences.json") as f:
+        with open(_PREFS_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
-    except:
+    except Exception:
         return {}
 
 

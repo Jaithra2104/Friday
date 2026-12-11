@@ -14,11 +14,14 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 
+_PREFS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chira_preferences.json")
+
+
 def _load_prefs():
     try:
-        with open("chira_preferences.json") as f:
+        with open(_PREFS_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
-    except:
+    except Exception:
         return {}
 
 

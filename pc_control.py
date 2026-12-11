@@ -95,24 +95,15 @@ def get_active_window_title():
 # ── App launcher ───────────────────────────────────────────────────────────
 
 def open_app(app_name):
-    """Launch an app by recognizable name. Returns True on success."""
-    key = app_name.lower().strip()
-    exe = APP_MAP.get(key)
-    if exe:
-        try:
-            if exe.startswith("ms-"):
-                os.startfile(exe)
-            else:
-                subprocess.Popen(exe, shell=True)
-            return True
-        except Exception as e:
-            print(f"[PC] Open app error: {e}")
-    # Try raw name as fallback
+    """Launch an app safely via app_launcher (no shell=True). Returns True on success."""
     try:
-        subprocess.Popen(app_name, shell=True)
-        return True
+        import app_launcher
+        res = app_launcher.launch_app(app_name)
+        if not res.ok:
+            print(f"[PC] Open app failed: {res.message}")
+        return res.ok
     except Exception as e:
-        print(f"[PC] Fallback open error: {e}")
+        print(f"[PC] Open app error: {e}")
         return False
 
 
@@ -147,19 +138,33 @@ def restart_pc():
 
 # ── Volume control ────────────────────────────────────────────────────────
 
+def _get_volume_interface():
+    """Return activated IAudioEndpointVolume supporting both pycaw 2025+ AudioDevice and legacy IMMDevice."""
+    from ctypes import cast, POINTER
+    from comtypes import CLSCTX_ALL
+    from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
+
+    try:
+        import pythoncom
+        pythoncom.CoInitialize()
+    except Exception:
+        pass
+
+    devices = AudioUtilities.GetSpeakers()
+    endpoint = getattr(devices, "EndpointVolume", None)
+    if endpoint is not None:
+        return endpoint
+    interface = devices.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
+    return cast(interface, POINTER(IAudioEndpointVolume))
+
+
 def set_volume(action=None, level=None):
     """
     action: 'up' | 'down' | 'mute' | 'unmute'
     level: 0-100 (optional absolute level)
     """
     try:
-        from ctypes import cast, POINTER
-        from comtypes import CLSCTX_ALL
-        from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
-
-        devices = AudioUtilities.GetSpeakers()
-        interface = devices.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
-        vol = cast(interface, POINTER(IAudioEndpointVolume))
+        vol = _get_volume_interface()
 
         if action == "mute":
             vol.SetMute(1, None)
@@ -170,11 +175,11 @@ def set_volume(action=None, level=None):
         elif action == "up":
             cur = vol.GetMasterVolumeLevelScalar()
             vol.SetMasterVolumeLevelScalar(min(1.0, cur + 0.15), None)
-            return f"Volume increased to {int(min(1.0, cur + 0.15) * 100)}%."
+            return f"Volume increased to {int(round(min(1.0, cur + 0.15) * 100))}%."
         elif action == "down":
             cur = vol.GetMasterVolumeLevelScalar()
             vol.SetMasterVolumeLevelScalar(max(0.0, cur - 0.15), None)
-            return f"Volume decreased to {int(max(0.0, cur - 0.15) * 100)}%."
+            return f"Volume decreased to {int(round(max(0.0, cur - 0.15) * 100))}%."
         elif level is not None:
             vol.SetMasterVolumeLevelScalar(level / 100.0, None)
             return f"Volume set to {level}%."

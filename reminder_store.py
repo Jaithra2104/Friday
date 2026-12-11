@@ -13,6 +13,8 @@ import json
 import time
 import datetime
 import threading
+import tempfile
+import uuid
 import sys
 
 # Ensure we can import siblings
@@ -28,6 +30,7 @@ _speak_callback  = None   # set by friday.pyw: fn(text)
 _ui_callback     = None   # set by friday.pyw: fn(text) for status bar
 _lock            = threading.Lock()
 _loaded_ids      = set()  # prevent double-firing
+_running         = False
 
 
 # ── Config ────────────────────────────────────────────────────────────────
@@ -46,13 +49,29 @@ def _load_all():
     try:
         with open(REMINDERS_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
-    except:
+    except Exception:
         return []
 
 
 def _save_all(reminders):
-    with open(REMINDERS_FILE, "w", encoding="utf-8") as f:
-        json.dump(reminders, f, indent=2, ensure_ascii=False)
+    parent = os.path.dirname(REMINDERS_FILE)
+    os.makedirs(parent, exist_ok=True)
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=parent, suffix=".tmp", delete=False
+        ) as tf:
+            tmp_path = tf.name
+            json.dump(reminders, tf, indent=2, ensure_ascii=False)
+            tf.flush()
+            os.fsync(tf.fileno())
+        os.replace(tmp_path, REMINDERS_FILE)
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except Exception:
+                pass
 
 
 # ── Add / list / delete ───────────────────────────────────────────────────
@@ -64,7 +83,7 @@ def add_reminder(text: str, target_dt: datetime.datetime) -> dict:
     """
     with _lock:
         reminders = _load_all()
-        rid = f"{datetime.datetime.now().timestamp():.3f}"
+        rid = uuid.uuid4().hex[:12]
         reminder = {
             "id":     rid,
             "text":   text,
@@ -104,10 +123,11 @@ def mark_sent(rid: str):
 # ── Firing ────────────────────────────────────────────────────────────────
 
 def _fire(reminder: dict):
-    """Fire a reminder — speak it AND send to mobile."""
-    if reminder["id"] in _loaded_ids:
-        return
-    _loaded_ids.add(reminder["id"])
+    """Fire a reminder — speak it AND send to mobile without stalling scheduler."""
+    with _lock:
+        if reminder["id"] in _loaded_ids:
+            return
+        _loaded_ids.add(reminder["id"])
 
     text  = reminder["text"]
     msg   = f"Friday Reminder: {text}"
@@ -115,11 +135,14 @@ def _fire(reminder: dict):
 
     print(f"[REMINDER] Firing: {text}")
 
-    # 1. Always send to mobile (works even if PC is off/locked)
-    try:
-        mobile_sender.send_to_mobile(text=msg)
-    except Exception as e:
-        print(f"[REMINDER] Mobile send error: {e}")
+    # 1. Send to mobile asynchronously so network timeouts don't stall polling
+    def _send_mobile():
+        try:
+            mobile_sender.send_to_mobile(text=msg)
+        except Exception as e:
+            print(f"[REMINDER] Mobile send error: {e}")
+
+    threading.Thread(target=_send_mobile, daemon=True).start()
 
     # 2. Speak it (if Friday is running and TTS is available)
     if _speak_callback:
@@ -131,7 +154,7 @@ def _fire(reminder: dict):
     if _ui_callback:
         try:
             _ui_callback(label)
-        except:
+        except Exception:
             pass
 
     mark_sent(reminder["id"])
@@ -141,9 +164,10 @@ def _fire(reminder: dict):
 
 def _scheduler_loop():
     print("[REMINDER] Scheduler started.")
-    while True:
+    while _running:
         now = datetime.datetime.now()
-        reminders = _load_all()
+        with _lock:
+            reminders = _load_all()
 
         for r in reminders:
             if r.get("sent"):
@@ -160,8 +184,17 @@ def _scheduler_loop():
 
 def start():
     """Start the background scheduler. Call once at startup."""
+    global _running
+    if _running:
+        return
+    _running = True
     t = threading.Thread(target=_scheduler_loop, daemon=True)
     t.start()
+
+
+def stop():
+    global _running
+    _running = False
 
 
 def announce_pending(speak_fn):

@@ -16,11 +16,13 @@ from PySide6.QtWidgets import QWidget, QApplication
 
 
 class _Signals(QObject):
-    show_signal = Signal(str)
+    show_signal = Signal(str, str)
     hide_signal = Signal()
 
 
 class FullscreenUI(QWidget):
+    DEFAULT_TITLE = "F  R  I  D  A  Y   —   A I   A S S I S T A N T"
+
     def __init__(self):
         super().__init__()
         self.setWindowFlags(
@@ -29,10 +31,12 @@ class FullscreenUI(QWidget):
             Qt.Tool
         )
         self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setMouseTracking(True)
 
         screen = QGuiApplication.primaryScreen().geometry()
         self.setGeometry(screen)
 
+        self._title = self.DEFAULT_TITLE
         self._text = ""
         self._display_text = ""
         self._text_index = 0
@@ -43,7 +47,7 @@ class FullscreenUI(QWidget):
         self._close_hover = False
 
         # Typewriter + fade timer
-        self._timer = QTimer()
+        self._timer = QTimer(self)
         self._timer.timeout.connect(self._animate)
         self._timer.start(16)
 
@@ -56,21 +60,35 @@ class FullscreenUI(QWidget):
 
     # ── Public API (thread-safe) ────────────────────────────────────────────
 
-    def show_response(self, text):
+    def show_response(self, text, title: str = ""):
         """Call from any thread to display text in fullscreen mode."""
-        self._sig.show_signal.emit(text)
+        self._sig.show_signal.emit(str(text or ""), str(title or self.DEFAULT_TITLE))
 
     def hide_overlay(self):
         """Call from any thread to hide the overlay."""
         self._sig.hide_signal.emit()
 
+    def shutdown(self):
+        """Stop timer and hide overlay cleanly on exit."""
+        try:
+            self._timer.stop()
+        except Exception:
+            pass
+        self.hide_overlay()
+
     # ── Internal slots ──────────────────────────────────────────────────────
 
-    def _do_show(self, text):
+    def _do_show(self, text: str, title: str):
+        screen = QGuiApplication.primaryScreen().geometry()
+        self.setGeometry(screen)
+        self._title = title or self.DEFAULT_TITLE
         self._text = text
         self._display_text = ""
         self._text_index = 0
-        self._alpha = 0.0
+        if not self._visible:
+            self._alpha = 0.0
+        else:
+            self._alpha = 1.0
         self._visible = True
         self.show()
         self.raise_()
@@ -142,7 +160,7 @@ class FullscreenUI(QWidget):
         # ── FRIDAY label ──
         painter.setFont(QFont("Consolas", 11, QFont.Bold))
         painter.setPen(QColor(0, 200, 255, 180))
-        painter.drawText(QRectF(0, 25, W, 30), Qt.AlignCenter, "F  R  I  D  A  Y   —   A I   A S S I S T A N T")
+        painter.drawText(QRectF(0, 25, W, 30), Qt.AlignCenter, self._title)
 
         # ── Corner brackets ──
         self._draw_corners(painter, W, H, QColor(0, 200, 255, 150))

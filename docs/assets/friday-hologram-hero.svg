@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="F.R.I.D.A.Y. 3.0 3D Holographic Arc Reactor Banner">
+  <defs>
+    <radialGradient id="bgGlow" cx="24%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#005599" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="plasmaCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#7df9ff" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#00e5ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0066aa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0faff"/>
+      <stop offset="45%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="hudGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0ea5e9" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .cw-slow { animation: spinCW 22s linear infinite; transform-origin: 270px 220px; }
+    .ccw-med { animation: spinCCW 14s linear infinite; transform-origin: 270px 220px; }
+    .cw-fast { animation: spinCW 9s linear infinite; transform-origin: 270px 220px; }
+    .pulse-core { animation: corePulse 3.2s ease-in-out infinite; transform-origin: 270px 220px; }
+    .shockwave { animation: waveOut 3.2s ease-out infinite; transform-origin: 270px 220px; }
+    .orbit-tilt-a { animation: tiltOrbitA 10s linear infinite; transform-origin: 270px 220px; }
+    .orbit-tilt-b { animation: tiltOrbitB 13s linear infinite; transform-origin: 270px 220px; }
+    .scan-beam { animation: scanSweep 5.5s ease-in-out infinite; }
+    .b1 { animation: barPulse 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .b2 { animation: barPulse 0.85s ease-in-out 0.15s infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .b3 { animation: barPulse 1.3s ease-in-out 0.3s infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .b4 { animation: barPulse 0.95s ease-in-out 0.45s infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .b5 { animation: barPulse 1.15s ease-in-out 0.6s infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .dot-live { animation: liveBlink 1.8s ease-in-out infinite; }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.88; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+    @keyframes waveOut {
+      0% { transform: scale(0.55); opacity: 0.72; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes tiltOrbitA {
+      0% { transform: rotate(22deg) scaleY(0.46) rotate(0deg); }
+      100% { transform: rotate(22deg) scaleY(0.46) rotate(360deg); }
+    }
+    @keyframes tiltOrbitB {
+      0% { transform: rotate(-28deg) scaleY(0.42) rotate(360deg); }
+      100% { transform: rotate(-28deg) scaleY(0.42) rotate(0deg); }
+    }
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(330px); opacity: 0.8; }
+    }
+    @keyframes barPulse {
+      0% { transform: scaleY(0.28); opacity: 0.55; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+  </style>
+
+  <!-- Base Dark HUD Background -->
+  <rect width="1200" height="440" rx="18" fill="#030712"/>
+  <rect width="1200" height="440" rx="18" fill="url(#hudGrid)"/>
+  <rect width="1200" height="440" rx="18" fill="url(#bgGlow)"/>
+  <rect x="8" y="8" width="1184" height="424" rx="14" fill="none" stroke="#00e5ff" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- Holographic Corner Brackets -->
+  <g stroke="#00e5ff" stroke-width="2.5" fill="none" filter="url(#glow)">
+    <path d="M 18 46 L 18 18 L 46 18"/>
+    <path d="M 1154 18 L 1182 18 L 1182 46"/>
+    <path d="M 18 394 L 18 422 L 46 422"/>
+    <path d="M 1154 422 L 1182 422 L 1182 394"/>
+  </g>
+
+  <!-- Top Telemetry Strip -->
+  <g font-family="'Segoe UI', Consolas, monospace" font-size="11" letter-spacing="2">
+    <circle cx="38" cy="36" r="4" fill="#00ffa3" class="dot-live" filter="url(#glow)"/>
+    <text x="50" y="40" fill="#7dd3fc">STARK WORKSTATION // WINDOWS 11</text>
+    <text x="1160" y="40" fill="#00e5ff" text-anchor="end" opacity="0.85">THREE.JS WEBGL2 // 60 FPS TARGET</text>
+  </g>
+
+  <!-- LEFT: 3D HOLOGRAPHIC ARC REACTOR -->
+  <g>
+    <!-- Reticle Axes & Degree Markers -->
+    <line x1="80" y1="220" x2="460" y2="220" stroke="#00e5ff" stroke-opacity="0.16" stroke-dasharray="4 6"/>
+    <line x1="270" y1="50" x2="270" y2="390" stroke="#00e5ff" stroke-opacity="0.16" stroke-dasharray="4 6"/>
+    <g font-family="Consolas, monospace" font-size="10" fill="#38bdf8" opacity="0.72">
+      <text x="270" y="44" text-anchor="middle">000°</text>
+      <text x="466" y="224" text-anchor="start">090°</text>
+      <text x="270" y="404" text-anchor="middle">180°</text>
+      <text x="74" y="224" text-anchor="end">270°</text>
+    </g>
+
+    <!-- Shockwave Pulse -->
+    <circle cx="270" cy="220" r="95" fill="none" stroke="#00e5ff" stroke-width="2" class="shockwave"/>
+
+    <!-- Outer Containment Halo (Ring 3) -->
+    <g class="cw-slow" filter="url(#glow)">
+      <circle cx="270" cy="220" r="154" fill="none" stroke="#00e5ff" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="270" cy="220" r="144" fill="none" stroke="#00e5ff" stroke-width="3.5" stroke-dasharray="145 81" stroke-linecap="round" stroke-opacity="0.7"/>
+      <circle cx="270" cy="220" r="160" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="42 209" stroke-opacity="0.8"/>
+    </g>
+
+    <!-- Ring 2: Continuous Precision Torus & 24 Tick Markers -->
+    <g class="ccw-med" filter="url(#glow)">
+      <circle cx="270" cy="220" r="118" fill="none" stroke="#0088cc" stroke-width="2" stroke-opacity="0.8"/>
+      <circle cx="270" cy="220" r="118" fill="none" stroke="#7df9ff" stroke-width="7" stroke-dasharray="2.5 28.4" stroke-opacity="0.85"/>
+    </g>
+
+    <!-- 3D Perspective Orbital Gimbal Planes -->
+    <g class="orbit-tilt-a" filter="url(#glow)">
+      <circle cx="270" cy="220" r="138" fill="none" stroke="#00ffa3" stroke-width="2.2" stroke-dasharray="90 54 32 54" stroke-opacity="0.75"/>
+      <circle cx="408" cy="220" r="4.5" fill="#00ffa3"/>
+      <circle cx="132" cy="220" r="4.5" fill="#38bdf8"/>
+    </g>
+    <g class="orbit-tilt-b" filter="url(#glow)">
+      <circle cx="270" cy="220" r="132" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="60 40 20 40" stroke-opacity="0.72"/>
+      <circle cx="270" cy="88" r="4" fill="#facc15"/>
+      <circle cx="270" cy="352" r="4" fill="#00e5ff"/>
+    </g>
+
+    <!-- Ring 1: 6 Precision Segmented Arcs + 12 Stator Emitter Fins -->
+    <g class="cw-fast" filter="url(#glow)">
+      <circle cx="270" cy="220" r="90" fill="none" stroke="#00e5ff" stroke-width="4" stroke-dasharray="56 38.2" stroke-linecap="round" stroke-opacity="0.9"/>
+      <circle cx="270" cy="220" r="74" fill="none" stroke="#7df9ff" stroke-width="9" stroke-dasharray="7 31.7" stroke-opacity="0.82"/>
+    </g>
+
+    <!-- Inner Crystalline Icosahedron Wireframe Lattice -->
+    <g class="ccw-med" stroke="#7df9ff" stroke-opacity="0.55" stroke-width="1.2" fill="none">
+      <polygon points="270,164 318,192 318,248 270,276 222,248 222,192"/>
+      <polygon points="270,164 318,248 222,248"/>
+      <polygon points="270,276 318,192 222,192"/>
+      <line x1="270" y1="164" x2="270" y2="276"/>
+      <line x1="222" y1="192" x2="318" y2="248"/>
+      <line x1="318" y1="192" x2="222" y2="248"/>
+    </g>
+
+    <!-- Volumetric Central Plasma Core -->
+    <circle cx="270" cy="220" r="74" fill="url(#plasmaCore)" class="pulse-core" filter="url(#strongGlow)"/>
+    <circle cx="270" cy="220" r="26" fill="#ffffff" fill-opacity="0.92" class="pulse-core" filter="url(#glow)"/>
+    <circle cx="270" cy="220" r="36" fill="none" stroke="#e0faff" stroke-width="1.8" stroke-opacity="0.9"/>
+
+    <!-- Orbiting Particle Cloud Dots -->
+    <g fill="#7df9ff" filter="url(#glow)" opacity="0.85">
+      <circle cx="152" cy="158" r="2.2"/>
+      <circle cx="386" cy="144" r="2.5"/>
+      <circle cx="398" cy="292" r="2"/>
+      <circle cx="164" cy="306" r="2.3"/>
+      <circle cx="330" cy="108" r="1.8"/>
+      <circle cx="204" cy="336" r="2"/>
+      <circle cx="122" cy="242" r="1.8"/>
+      <circle cx="422" cy="204" r="2.2"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: TITLE, HOLOGRAPHIC STATUS CARD & AUDIO SPECTRUM -->
+  <g transform="translate(520, 74)">
+    <rect x="0" y="0" width="635" height="296" rx="14" fill="#061224" fill-opacity="0.72" stroke="#00e5ff" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="2" y="10" width="631" height="24" fill="url(#scanLine)" class="scan-beam" opacity="0.5"/>
+
+    <!-- Header Pill -->
+    <rect x="26" y="24" width="248" height="24" rx="12" fill="#00e5ff" fill-opacity="0.12" stroke="#00e5ff" stroke-opacity="0.45"/>
+    <text x="150" y="40" font-family="Consolas, monospace" font-size="11" fill="#00e5ff" text-anchor="middle" letter-spacing="1.6">MARK II // QUANTUM ARC CORE</text>
+
+    <!-- Main Heading -->
+    <text x="26" y="94" font-family="'Segoe UI', system-ui, sans-serif" font-size="44" font-weight="800" fill="url(#cyanText)" letter-spacing="3" filter="url(#glow)">F.R.I.D.A.Y. 3.0</text>
+    <text x="28" y="122" font-family="'Segoe UI', system-ui, sans-serif" font-size="15.5" fill="#cbd5e1" letter-spacing="0.4">
+      Holographic 3D Windows AI Desktop Assistant — Gemini Intelligence &amp; Persistent Memory
+    </text>
+
+    <!-- Live Subsystem Pills Row 1 -->
+    <g font-family="Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="26" y="142" width="142" height="28" rx="6" fill="#0b1f3a" stroke="#00e5ff" stroke-opacity="0.5"/>
+      <circle cx="40" cy="156" r="3.5" fill="#00ffa3"/>
+      <text x="50" y="160" fill="#e0faff">GEMINI 2.5 FLASH</text>
+
+      <rect x="178" y="142" width="144" height="28" rx="6" fill="#0b1f3a" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <circle cx="192" cy="156" r="3.5" fill="#38bdf8"/>
+      <text x="202" y="160" fill="#e0faff">SUPABASE MEMORY</text>
+
+      <rect x="332" y="142" width="132" height="28" rx="6" fill="#0b1f3a" stroke="#00ffa3" stroke-opacity="0.5"/>
+      <circle cx="346" cy="156" r="3.5" fill="#00ffa3"/>
+      <text x="356" y="160" fill="#e0faff">WHATSAPP UIA</text>
+
+      <rect x="474" y="142" width="136" height="28" rx="6" fill="#0b1f3a" stroke="#facc15" stroke-opacity="0.5"/>
+      <circle cx="488" cy="156" r="3.5" fill="#facc15"/>
+      <text x="498" y="160" fill="#e0faff">EMAIL WEBHOOK</text>
+    </g>
+
+    <!-- Live Subsystem Pills Row 2 -->
+    <g font-family="Consolas, monospace" font-size="11" fill="#94a3b8">
+      <rect x="26" y="180" width="184" height="24" rx="5" fill="#071526" stroke="#1e3a5f"/>
+      <text x="36" y="196">VOSK + SPEAKER EMBEDDING</text>
+
+      <rect x="220" y="180" width="186" height="24" rx="5" fill="#071526" stroke="#1e3a5f"/>
+      <text x="230" y="196">PYSIDE6 + QWEBCHANNEL</text>
+
+      <rect x="416" y="180" width="194" height="24" rx="5" fill="#071526" stroke="#1e3a5f"/>
+      <text x="426" y="196">LINK-FREE VOICE SUMMARIES</text>
+    </g>
+
+    <!-- Animated Audio Spectrum Strip -->
+    <rect x="26" y="218" width="584" height="58" rx="8" fill="#030c18" stroke="#00e5ff" stroke-opacity="0.25"/>
+    <text x="38" y="234" font-family="Consolas, monospace" font-size="10" fill="#38bdf8" letter-spacing="1.4">VOICE TELEMETRY // SAY "HELLO FRIDAY"</text>
+    <g fill="#00e5ff" filter="url(#glow)">
+      <rect x="38"  y="243" width="6" height="24" rx="2" class="b1"/>
+      <rect x="50"  y="243" width="6" height="24" rx="2" class="b3"/>
+      <rect x="62"  y="243" width="6" height="24" rx="2" class="b2"/>
+      <rect x="74"  y="243" width="6" height="24" rx="2" class="b5"/>
+      <rect x="86"  y="243" width="6" height="24" rx="2" class="b4"/>
+      <rect x="98"  y="243" width="6" height="24" rx="2" class="b1"/>
+      <rect x="110" y="243" width="6" height="24" rx="2" class="b3"/>
+      <rect x="122" y="243" width="6" height="24" rx="2" class="b2"/>
+      <rect x="134" y="243" width="6" height="24" rx="2" class="b4"/>
+      <rect x="146" y="243" width="6" height="24" rx="2" class="b5"/>
+      <rect x="158" y="243" width="6" height="24" rx="2" class="b1"/>
+      <rect x="170" y="243" width="6" height="24" rx="2" class="b2"/>
+      <rect x="182" y="243" width="6" height="24" rx="2" class="b3"/>
+      <rect x="194" y="243" width="6" height="24" rx="2" class="b5"/>
+      <rect x="206" y="243" width="6" height="24" rx="2" class="b4"/>
+      <rect x="218" y="243" width="6" height="24" rx="2" class="b1"/>
+      <rect x="230" y="243" width="6" height="24" rx="2" class="b3"/>
+      <rect x="242" y="243" width="6" height="24" rx="2" class="b2"/>
+      <rect x="254" y="243" width="6" height="24" rx="2" class="b4"/>
+      <rect x="266" y="243" width="6" height="24" rx="2" class="b5"/>
+      <rect x="278" y="243" width="6" height="24" rx="2" class="b2"/>
+      <rect x="290" y="243" width="6" height="24" rx="2" class="b1"/>
+      <rect x="302" y="243" width="6" height="24" rx="2" class="b3"/>
+      <rect x="314" y="243" width="6" height="24" rx="2" class="b5"/>
+      <rect x="326" y="243" width="6" height="24" rx="2" class="b4"/>
+      <rect x="338" y="243" width="6" height="24" rx="2" class="b2"/>
+    </g>
+    <text x="598" y="261" font-family="Consolas, monospace" font-size="11.5" fill="#00ffa3" text-anchor="end">Welcome back, sir.</text>
+  </g>
+
+  <!-- Bottom HUD Coordinate Footer -->
+  <g font-family="Consolas, monospace" font-size="10.5" fill="#64748b" letter-spacing="1.5">
+    <text x="34" y="410">REACTOR STATE: STANDBY / LISTENING / THINKING / SPEAKING</text>
+    <text x="1166" y="410" text-anchor="end">PYTHON 3.13 • REACT 19 • THREE.JS • PYSIDE6</text>
+  </g>
+</svg>

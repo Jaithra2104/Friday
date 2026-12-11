@@ -24,8 +24,15 @@ desktop.ini
 # Friday runtime data
 reminders_data.json
 
-# Sensitive — rename to set real values
+# Sensitive — environment and secrets
+.env
+speaker_profile.json
 # chira_preferences.json  (keep tracked but never commit real tokens)
 
 # Logs
 *.log
+scratch/
+
+# Frontend (FRIDAY 2.0 UI)
+ui/frontend/node_modules/
+ui/frontend/dist/
